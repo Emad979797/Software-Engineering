@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Area Calculator</title>
+
+<style>
+  :root{
+    --bg1:#0ea5e9;        /* sky */
+    --bg2:#6366f1;        /* indigo */
+    --card:#ffffff;
+    --text:#0f172a;
+    --muted:#475569;
+    --accent:#22c55e;     /* green */
+    --danger:#ef4444;     /* red */
+    --shadow: 0 18px 40px rgba(0,0,0,.18);
+    --radius: 18px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 24px 14px;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2));
+    overflow:hidden;
+  }
+
+  /* Decorative geometric shapes */
+  .shape{
+    position: fixed;
+    opacity: .22;
+    filter: blur(.2px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .circle{
+    width: 170px; height: 170px;
+    border-radius: 50%;
+    background: #ffffff;
+    top: 22px; left: 22px;
+  }
+  .circle.small{
+    width: 90px; height: 90px;
+    top: 65px; right: 30px;
+    background:#22c55e;
+    opacity:.18;
+  }
+  .square{
+    width: 130px; height: 130px;
+    background:#f59e0b; /* amber */
+    bottom: 28px; left: 28px;
+    transform: rotate(18deg);
+    border-radius: 14px;
+    opacity:.18;
+  }
+  .triangle{
+    width:0; height:0;
+    border-left: 80px solid transparent;
+    border-right: 80px solid transparent;
+    border-bottom: 140px solid #ffffff;
+    bottom: 20px; right: 26px;
+    opacity: .18;
+  }
+
+  /* Card */
+  .card{
+    position:relative;
+    z-index: 1;
+    width: 420px;
+    max-width: 100%;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,.35);
+  }
+
+  .header{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .badge{
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-weight: bold;
+    box-shadow: 0 10px 20px rgba(34,197,94,.25);
+  }
+
+  h2{ margin:0; }
+  .sub{
+    margin: 4px 0 16px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  label{
+    display:block;
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  input, select, button{
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    font-size: 15px;
+    outline: none;
+  }
+
+  input:focus, select:focus{
+    border-color: rgba(99,102,241,.7);
+    box-shadow: 0 0 0 4px rgba(99,102,241,.15);
+  }
+
+  button{
+    background: linear-gradient(135deg, #6366f1, #0ea5e9);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: transform .06s ease, opacity .2s ease;
+  }
+  button:hover{ opacity: .95; }
+  button:active{ transform: scale(0.99); }
+
+  #inputs{
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-top: 6px;
+  }
+
+  #result{
+    font-weight: bold;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #ecfeff; /* light cyan */
+    border: 1px solid #a5f3fc;
+  }
+
+  .hint{
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+</style>
+
+</head>
+<body>
+
+  <!-- decorative shapes -->
+  <div class="shape circle"></div>
+  <div class="shape circle small"></div>
+  <div class="shape square"></div>
+  <div class="shape triangle"></div>
+
+  <div class="card">
+    <div class="header">
+      <div class="badge">π</div>
+      <div>
+        <h2>Area Calculator</h2>
+        <div class="sub">Choose a shape, enter values, then calculate.</div>
+      </div>
+    </div>
+
+    <label for="shape">Shape</label>
+    <select id="shape" onchange="updateInputs()">
+      <option value="">Select Shape</option>
+      <option value="square">Square</option>
+      <option value="rectangle">Rectangle</option>
+      <option value="circle">Circle</option>
+      <option value="triangle">Triangle</option>
+    </select>
+
+    <div id="inputs"></div>
+
+    <button onclick="calculateArea()">Calculate Area</button>
+
+    <div id="result">Result will appear here.</div>
+
+    <div class="hint">Tip: Use positive numbers only (decimals are allowed).</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
